@@ -975,6 +975,7 @@ export const stores: { name: string; place: string; text: string; href: string; 
   },
 ];
 
+export const cv = "/Muhammad-Abdullah-Yousaf-CV.pdf";
 export const whatsapp = "https://wa.me/923159215220";
 export const upwork = [
   "https://www.upwork.com/freelancers/~010e451543988bdbe0",

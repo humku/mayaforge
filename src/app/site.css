@@ -92,6 +92,7 @@ dialog button { position: absolute; top: 12px; right: 12px; min-height: 44px; pa
 .quotes figcaption { margin-top: 16px; color: var(--sun); font-size: 16px; }
 .profiles { margin-top: 44px; }
 .profiles a { margin-left: 12px; }
+.cv { margin-top: 28px; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 5vw; align-items: start; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -112,7 +113,7 @@ dialog button { position: absolute; top: 12px; right: 12px; min-height: 44px; pa
 .sent { grid-template-columns: 1fr; }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 32px var(--gutter); background: var(--ink); color: #fff; }
-footer nav { display: flex; gap: 20px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 footer :focus-visible { outline-color: #fff; }
 
 @media (max-width: 960px) {

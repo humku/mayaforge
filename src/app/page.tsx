@@ -1,7 +1,7 @@
 import BriefForm from "@/components/site/BriefForm";
 import ListingViewer from "@/components/site/ListingViewer";
 import RangeGallery from "@/components/site/RangeGallery";
-import { src, stores, upwork, wall, whatsapp } from "@/components/site/work";
+import { cv, src, stores, upwork, wall, whatsapp } from "@/components/site/work";
 
 const steps = [
   { title: "Market research", text: "We read Amazon Brand Analytics and Helium 10 for demand, then follow Reddit, X and TikTok to see which designs people respond to right now.", get: "Niche, trend and competitor findings" },
@@ -126,6 +126,7 @@ export default function Home() {
             ))}
           </div>
           <p className="profiles">Read more reviews: <a href={upwork[0]}>Upwork profile 1</a> <a href={upwork[1]}>Upwork profile 2</a></p>
+          <a href={cv} download className="btn ghost cv">Download CV (PDF, 2 MB)</a>
         </section>
 
         <section className="band split" id="questions">
@@ -150,7 +151,7 @@ export default function Home() {
       <footer>
         <span className="logo">Abdullah Graphics</span>
         <p>Design and listing images for Amazon brands</p>
-        <nav aria-label="Contact"><a href={whatsapp}>WhatsApp</a><a href={upwork[0]}>Upwork</a><a href="#brief">Send a brief</a></nav>
+        <nav aria-label="Contact"><a href={whatsapp}>WhatsApp</a><a href={upwork[0]}>Upwork</a><a href={cv} download>Download CV</a><a href="#brief">Send a brief</a></nav>
       </footer>
     </>
   );
