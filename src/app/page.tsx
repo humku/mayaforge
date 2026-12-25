@@ -71,7 +71,7 @@ export default function Home() {
         <section className="band tint" id="range">
           <div className="intro">
             <h2>One product, a whole range</h2>
-            <p>Controllers, home decor, signs, magnets, custom orders and illustration. Choose a product to see how far one can stretch.</p>
+            <p>Products, custom orders, consistent characters, website images and books. Choose one to see how far it can stretch.</p>
           </div>
           <RangeGallery />
         </section>
