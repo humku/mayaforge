@@ -976,6 +976,24 @@ export const stores: { name: string; place: string; text: string; href: string; 
 ];
 
 export const cv = "/Muhammad-Abdullah-Yousaf-CV.pdf";
+
+export const cvSamples = [
+  { name: "Black and gold", text: "My main CV. Four pages, with product designs, characters, books and client reviews.", href: cv, pages: ["/cv-samples/gold-1.webp", "/cv-samples/gold-2.webp"] },
+  { name: "Notebook", text: "A two-page creative version, with a banner shown as a design and then printed on fabric.", href: "/Muhammad-Abdullah-Yousaf-CV-Notebook.pdf", pages: ["/cv-samples/notebook-1.webp", "/cv-samples/notebook-2.webp"] },
+];
+
+/** YouTube thumbnail work. Files live in public/thumbnails, with a small "-s" copy of each. */
+export const thumb = (id: string, small = false) => `/thumbnails/${id}${small ? "-s" : ""}.webp`;
+export const thumbnails: Shot[] = [
+  { id: "bikers", alt: "Three tattooed women in black leather biker jackets" },
+  { id: "clown", alt: "Man in clown face paint staring from a courtroom bench" },
+  { id: "mafia-boss", alt: "Older tattooed man in an orange jumpsuit in front of cell bars" },
+  { id: "gang-leader", alt: "Close-up of an older tattooed man with his fists raised" },
+  { id: "grandmas", alt: "Split-screen thumbnail of two older women in orange jumpsuits with a bold yellow headline" },
+  { id: "breaking-down", alt: "Split-screen thumbnail of two tattooed men shouting and crying in court" },
+  { id: "officers", alt: "Three stern officers in a courtroom, two with face paint" },
+  { id: "horns", alt: "Man with horns, round glasses and painted face" },
+];
 export const whatsapp = "https://wa.me/923159215220";
 export const upwork = [
   "https://www.upwork.com/freelancers/~010e451543988bdbe0",

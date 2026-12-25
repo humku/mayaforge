@@ -92,7 +92,20 @@ dialog button { position: absolute; top: 12px; right: 12px; min-height: 44px; pa
 .quotes figcaption { margin-top: 16px; color: var(--sun); font-size: 16px; }
 .profiles { margin-top: 44px; }
 .profiles a { margin-left: 12px; }
-.cv { margin-top: 28px; }
+.cvs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cvs a { display: block; border-radius: 10px; overflow: hidden; background: #fff; text-decoration: none; }
+.cvs a:hover u { color: var(--red); }
+.pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.pages img { width: 100%; }
+
+.making { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; margin-bottom: 28px; }
+.making figure { display: grid; gap: 14px; align-content: start; }
+.making img, .yt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.making figcaption { font-size: 16px; }
+.yt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.yt a { display: block; border-radius: 8px; overflow: hidden; }
+.yt img { transition: transform .3s; }
+.yt a:hover img { transform: scale(1.04); }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 5vw; align-items: start; }
 .faq details { border-bottom: 1px solid var(--line); }
@@ -127,8 +140,10 @@ footer :focus-visible { outline-color: #fff; }
   .wall { height: 340px; gap: 10px; overflow: hidden; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; scrollbar-width: thin; }
   .tabs button { flex: none; }
-  .stage, .stores { grid-template-columns: minmax(0, 1fr); }
-  .range { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stage, .stores, .cvs, .making { grid-template-columns: minmax(0, 1fr); }
+  .making figure:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .making figure:last-child figcaption { grid-column: 1 / -1; }
+  .range, .yt { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (max-width: 520px) {
   .nav { gap: 12px; }
@@ -141,5 +156,5 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .col { animation: none; }
-  .range img, .btn { transition: none; }
+  .range img, .yt img, .btn { transition: none; }
 }

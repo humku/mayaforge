@@ -1,7 +1,7 @@
 import BriefForm from "@/components/site/BriefForm";
 import ListingViewer from "@/components/site/ListingViewer";
 import RangeGallery from "@/components/site/RangeGallery";
-import { cv, src, stores, upwork, wall, whatsapp } from "@/components/site/work";
+import { cv, cvSamples, src, stores, thumb, thumbnails, upwork, wall, whatsapp } from "@/components/site/work";
 
 const steps = [
   { title: "Market research", text: "We read Amazon Brand Analytics and Helium 10 for demand, then follow Reddit, X and TikTok to see which designs people respond to right now.", get: "Niche, trend and competitor findings" },
@@ -126,7 +126,56 @@ export default function Home() {
             ))}
           </div>
           <p className="profiles">Read more reviews: <a href={upwork[0]}>Upwork profile 1</a> <a href={upwork[1]}>Upwork profile 2</a></p>
-          <a href={cv} download className="btn ghost cv">Download CV (PDF, 2 MB)</a>
+        </section>
+
+        <section className="band" id="thumbnails">
+          <div className="intro">
+            <h2>YouTube thumbnails</h2>
+            <p>Made with a client's team for true-crime videos. The scenes and people are AI-generated, then edited for one clear emotion at phone size.</p>
+          </div>
+          <div className="making">
+            <figure>
+              <a href={thumb("mothers")} target="_blank" rel="noopener noreferrer">
+                <img src={thumb("mothers", true)} alt="Finished thumbnail: an angry woman, a mugshot and a crying woman, with a bold yellow headline" width={1200} height={675} loading="lazy" />
+              </a>
+              <figcaption>Finished thumbnail: tighter crops, stronger expressions and a headline</figcaption>
+            </figure>
+            <figure>
+              <img src={thumb("mothers-source-1", true)} alt="Original image of a woman shouting in a courtroom" width={720} height={405} loading="lazy" />
+              <img src={thumb("mothers-source-2", true)} alt="Original image of a woman crying in a courtroom" width={720} height={405} loading="lazy" />
+              <figcaption>The two images it started from</figcaption>
+            </figure>
+          </div>
+          <div className="yt">
+            {thumbnails.map((t) => (
+              <a key={t.id} href={thumb(t.id)} target="_blank" rel="noopener noreferrer">
+                <img src={thumb(t.id, true)} alt={t.alt} width={720} height={405} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="band tint" id="cv">
+          <div className="intro">
+            <h2>CV design samples</h2>
+            <p>My own CV, designed in two styles. Open either one to read it in full.</p>
+          </div>
+          <div className="cvs">
+            {cvSamples.map((c) => (
+              <a key={c.name} href={c.href} target="_blank" rel="noopener noreferrer">
+                <span className="pages">
+                  {c.pages.map((p) => (
+                    <img key={p} src={p} alt="" width={720} height={1018} loading="lazy" />
+                  ))}
+                </span>
+                <span className="store-text">
+                  <strong>{c.name}</strong>
+                  <span>{c.text}</span>
+                  <u>Open CV (PDF, 2 MB)</u>
+                </span>
+              </a>
+            ))}
+          </div>
         </section>
 
         <section className="band split" id="questions">
