@@ -1,23 +1,27 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import "./site.css";
+
+const font = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font" });
+
+const title = "Abdullah Graphics | Amazon product design and listing images";
+const description =
+  "Market research, ideation, product designs and full listing image sets for Amazon brands, produced in batches.";
 
 export const metadata: Metadata = {
-  title: "Maya Forge | AI Creative Studio",
-  description: "Premium AI image design, AI videos, AI shorts, content monetization, video editing and web design services.",
-  openGraph: {
-    title: "Maya Forge | AI Creative Studio",
-    description: "We forge the future of digital content with AI.",
-    type: "website",
-  },
+  metadataBase: new URL("https://abdullahgraphics.pro"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#d3321e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={font.variable}>
       <body>{children}</body>
     </html>
   );
